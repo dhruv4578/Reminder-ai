@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Default Dark HUD Palette */
+  --bg-base: #0b0f17;
+  --bg-elevated: #111827;
+  --bg-mesh-1: rgba(6, 182, 212, 0.11);
+  --bg-mesh-2: rgba(16, 185, 129, 0.08);
+  --bg-mesh-3: rgba(244, 63, 94, 0.06);
+
+  --glass-bg: rgba(17, 24, 39, 0.64);
+  --glass-bg-strong: rgba(15, 23, 42, 0.90);
+  --menu-bg: rgba(13, 19, 32, 0.96);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.045);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-strong: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.42);
+  --dock-bg: rgba(11, 15, 23, 0.78);
+  --dock-solid: #101724;
+  --sheet-bg: rgba(13, 19, 31, 0.94);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-overdue: #f43f5e;
+  --accent-overdue-soft: rgba(244, 63, 94, 0.15);
+  --accent-overdue-border: rgba(244, 63, 94, 0.34);
+
+  --accent-today: #06b6d4;
+  --accent-today-soft: rgba(6, 182, 212, 0.15);
+  --accent-today-border: rgba(6, 182, 212, 0.34);
+
+  --accent-upcoming: #10b981;
+  --accent-upcoming-soft: rgba(16, 185, 129, 0.15);
+  --accent-upcoming-border: rgba(16, 185, 129, 0.34);
+
+  --skeleton-a: rgba(255, 255, 255, 0.05);
+  --skeleton-b: rgba(255, 255, 255, 0.12);
+  --focus-ring: #22d3ee;
+
+  --scrollbar-thumb: rgba(148, 163, 184, 0.28);
+  --scrollbar-track: transparent;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #f2f6fb;
+  --bg-elevated: #ffffff;
+  --bg-mesh-1: rgba(6, 182, 212, 0.13);
+  --bg-mesh-2: rgba(16, 185, 129, 0.10);
+  --bg-mesh-3: rgba(244, 63, 94, 0.06);
+
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --menu-bg: rgba(255, 255, 255, 0.98);
+  --glass-bg-subtle: rgba(15, 23, 42, 0.045);
+  --glass-bg-hover: rgba(15, 23, 42, 0.08);
+  --glass-border: rgba(15, 23, 42, 0.09);
+  --glass-border-strong: rgba(15, 23, 42, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.09);
+  --dock-bg: rgba(255, 255, 255, 0.84);
+  --dock-solid: #ffffff;
+  --sheet-bg: rgba(248, 250, 252, 0.96);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-overdue: #e11d48;
+  --accent-overdue-soft: rgba(225, 29, 72, 0.11);
+  --accent-overdue-border: rgba(225, 29, 72, 0.28);
+
+  --accent-today: #0891b2;
+  --accent-today-soft: rgba(8, 145, 178, 0.11);
+  --accent-today-border: rgba(8, 145, 178, 0.28);
+
+  --accent-upcoming: #059669;
+  --accent-upcoming-soft: rgba(5, 150, 105, 0.11);
+  --accent-upcoming-border: rgba(5, 150, 105, 0.28);
+
+  --skeleton-a: rgba(15, 23, 42, 0.05);
+  --skeleton-b: rgba(15, 23, 42, 0.11);
+  --focus-ring: #0891b2;
+
+  --scrollbar-thumb: rgba(71, 85, 105, 0.28);
+  --scrollbar-track: transparent;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+    overscroll-behavior-y: none;
+  }
+
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Ambient non-GPU background aura */
+.ambient-canvas {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(62% 38% at 14% 4%, var(--bg-mesh-1), transparent 72%),
+    radial-gradient(56% 36% at 88% 12%, var(--bg-mesh-2), transparent 70%),
+    radial-gradient(48% 34% at 50% 96%, var(--bg-mesh-3), transparent 75%);
+}
+
+/* Liquid Glass surface helper */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+.glass-sheet {
+  background: var(--sheet-bg);
+  border-top: 1px solid var(--glass-border-strong);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 -18px 48px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+/* Horizontal scroll without ugly scrollbars */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll padding so focused elements stay clear of bottom dock & header */
+.app-scroll-region {
+  scroll-padding-top: calc(72px + var(--safe-top));
+  scroll-padding-bottom: calc(140px + var(--safe-bottom));
+}
+
+/* Skeleton shimmer using GPU transform only */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton-a);
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-b) 48%,
+    transparent 100%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-shimmer::after {
+    animation: pulse-shimmer 1.35s ease-in-out infinite;
+  }
+}
+@keyframes pulse-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Liquid wave slosh animation (GPU transform only) */
+@media (prefers-reduced-motion: no-preference) {
+  .liquid-wave-front {
+    animation: liquid-drift 4.2s linear infinite;
+  }
+  .liquid-wave-back {
+    animation: liquid-drift-rev 6.4s linear infinite;
+  }
+}
+@keyframes liquid-drift {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes liquid-drift-rev {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* View Transitions API rules for Theme Ink Splash */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Custom Range slider reset inside VelocitySlider */
+input[type="range"].velocity-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].velocity-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: transparent;
+}
+input[type="range"].velocity-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+}
+input[type="range"].velocity-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+}

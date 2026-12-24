@@ -1,0 +1,45 @@
+{
+  "name": "PulseRemind AI",
+  "short_name": "PulseRemind",
+  "description": "Smart natural-language reminders PWA with offline storage, voice capture, notice scanning, AI daily briefing, and native .ics alarms.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0B0F17",
+  "background_color": "#0B0F17",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add Smart Reminder",
+      "short_name": "AI Add",
+      "url": "./#add"
+    }
+  ]
+}
